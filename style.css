@@ -29,9 +29,39 @@ body {
   font: 400 1.125rem/1.6 Newsreader, Georgia, serif;
 }
 
+main,
+.photo {
+  box-sizing: border-box;
+}
+
 main {
-  max-width: 34rem;
-  padding: clamp(2.5rem, 9vw, 6rem) clamp(1.5rem, 9vw, 7rem);
+  max-width: 44rem;
+  padding: clamp(2.5rem, 7vw, 5rem) clamp(1.5rem, 7vw, 6rem);
+}
+
+.photo {
+  display: block;
+  width: calc(100% - 3rem);
+  height: auto;
+  margin: 0 1.5rem 1.5rem;
+  border-radius: 10px;
+}
+
+@media (min-width: 52rem) {
+  body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .photo {
+    position: sticky;
+    top: 1.5rem;
+    width: auto;
+    max-width: 44vw;
+    height: calc(100svh - 3rem);
+    margin: 1.5rem 1.5rem 1.5rem 0;
+    object-fit: cover;
+  }
 }
 
 h1 {
@@ -40,6 +70,10 @@ h1 {
   font-weight: 500;
   line-height: 1.2;
   letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0.75rem 0 0;
 }
 
 .links {
@@ -66,4 +100,91 @@ a:hover {
 a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
+}
+
+/* The creature. Its moods are set in js/poke.js. */
+.poke {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 3rem;
+  color: var(--quiet);
+}
+
+.poke[hidden] {
+  display: none;
+}
+
+.poke p {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+#poke {
+  width: 7.5rem;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#poke:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+#poke svg {
+  display: block;
+  width: 100%;
+}
+
+.creature {
+  transform-origin: 60px 98px;
+  transition: transform 0.35s ease-in;
+}
+
+.body {
+  fill: #8c9a35;
+}
+
+.face {
+  display: none;
+  fill: #20240c;
+}
+
+.face path {
+  fill: none;
+  stroke: #20240c;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.face .mouth {
+  fill: #20240c;
+  stroke-linejoin: round;
+}
+
+[data-mood="open"] .open,
+[data-mood="happy"] .happy,
+[data-mood="grumpy"] .grumpy {
+  display: inline;
+}
+
+.hiding .creature {
+  transform: translateY(100px);
+}
+
+.peeking .creature {
+  transform: translateY(42px);
+  transition-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .creature {
+    transition: none;
+  }
 }
