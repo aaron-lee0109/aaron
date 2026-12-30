@@ -92,6 +92,12 @@ a {
   text-underline-offset: 0.25em;
 }
 
+p a {
+  display: inline;
+  padding: 0;
+  color: inherit;
+}
+
 a:hover {
   color: var(--ink);
   text-decoration-color: currentColor;
