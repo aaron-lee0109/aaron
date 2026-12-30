@@ -1,2 +1,13 @@
 .DS_Store
 __pycache__/
+
+# Secrets and personal settings
+.env*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+CLAUDE.local.md
+
+# Downloaded by make setup
+.tools/

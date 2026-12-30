@@ -5,11 +5,12 @@ Plain HTML, hosted on GitHub Pages. There is no build step: whatever is on `main
 ## Work on it
 
 ```sh
+make setup   # once: block commits that contain secrets
 make dev     # serve at http://localhost:8000
 make check   # check the HTML, as GitHub does on every pull request
 ```
 
-Both use the Python that comes with Apple's command line tools.
+`make dev` and `make check` use the Python that comes with Apple's command line tools.
 
 ## Make a change
 
