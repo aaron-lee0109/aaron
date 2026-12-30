@@ -5,4 +5,9 @@ if ! [ -x .tools/gitleaks ]; then
   exit 1
 fi
 .tools/gitleaks git --pre-commit --staged --redact --no-banner || exit 1
-make check
+
+# Check exactly what is being committed, not unsaved or unstaged edits
+staged=$(mktemp -d) || exit 1
+trap 'rm -rf "$staged"' EXIT
+git checkout-index --all --prefix="$staged/" || exit 1
+python3 "$staged/scripts/check.py"

@@ -2,7 +2,7 @@
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import unquote, urljoin, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
@@ -12,7 +12,7 @@ class Page(HTMLParser):
     def __init__(self, text):
         super().__init__()
         self.open, self.errors, self.links = [], [], []
-        self.ids, self.seen, self.title = set(), set(), ""
+        self.ids, self.anchors, self.seen, self.title = set(), set(), set(), ""
         self.feed(text)
         self.close()
         self.errors += [f"line {line}: <{tag}> is never closed" for tag, line in self.open]
@@ -41,6 +41,8 @@ class Page(HTMLParser):
             if attrs["id"] in self.ids:
                 self.error_here(f"duplicate id {attrs['id']!r}")
             self.ids.add(attrs["id"])
+        if tag == "a" and attrs.get("name"):
+            self.anchors.add(attrs["name"])
         self.links += [(self.getpos()[0], attrs[a]) for a in ("href", "src") if attrs.get(a)]
 
     def handle_endtag(self, tag):
@@ -55,8 +57,10 @@ class Page(HTMLParser):
 
 
 def check(root):
-    pages = {p: Page(p.read_text(encoding="utf-8")) for p in sorted(root.rglob("*.html"))}
-    problems = [] if root / "index.html" in pages else ["index.html is missing"]
+    # Compare names as strings: macOS ignores upper/lower case in filenames, GitHub Pages doesn't
+    files = {"/" + p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
+    pages = {f: Page((root / f[1:]).read_text(encoding="utf-8")) for f in sorted(files) if f.endswith(".html")}
+    problems = [] if "/index.html" in pages else ["index.html is missing"]
     for path, page in pages.items():
         errors = list(page.errors)
         errors += [f"missing {tag}" for tag in ("html", "viewport", "h1") if tag not in page.seen]
@@ -66,17 +70,17 @@ def check(root):
             url = urlsplit(link)
             if url.scheme or url.netloc:
                 continue  # external link
-            target = path
-            if url.path:
-                base = root if url.path.startswith("/") else path.parent
-                target = (base / unquote(url.path).lstrip("/")).resolve()
-                if target.is_dir():
-                    target = target / "index.html"
-            if not target.is_file():
+            # urljoin follows browser rules, so ".." stops at the top of the site
+            target = "/" + unquote(urljoin(path, url.path)).lstrip("/")
+            if target not in files:
+                target = target.rstrip("/") + "/index.html"
+            fragment = unquote(url.fragment.split(":~:")[0])  # drop any text-highlight part
+            if target not in files:
                 errors.append(f"line {line}: {link} does not exist")
-            elif url.fragment and target in pages and url.fragment not in pages[target].ids:
+            elif fragment and fragment.lower() != "top" and target in pages \
+                    and fragment not in pages[target].ids | pages[target].anchors:
                 errors.append(f"line {line}: nothing on the page has the id in {link}")
-        problems += [f"{path.relative_to(root)}: {e}" for e in errors]
+        problems += [f"{path[1:]}: {e}" for e in errors]
     return problems, len(pages)
 
 
