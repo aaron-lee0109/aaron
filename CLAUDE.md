@@ -14,7 +14,7 @@ Aaron's personal website. Plain HTML on GitHub Pages, no build step. `main` is t
 When Aaron states a preference about code, design or workflow, add it to this file in the same pull request.
 
 - No comments in code. Use clear names instead, and explain the why in the commit message.
-- Pull request descriptions: a few short bullets on what changed, plus anything Aaron needs to know. No checklists.
+- Pull request descriptions: a few short bullets on what changed, plus anything Aaron needs to know. No checklists and no "Generated with Claude Code" line.
 - External links open in a new tab.
 
 ## Workflow
