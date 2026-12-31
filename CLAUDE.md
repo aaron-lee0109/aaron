@@ -16,6 +16,7 @@ When Aaron states a preference about code, design or workflow, add it to this fi
 - No comments in code. Use clear names instead, and explain the why in the commit message.
 - Pull request descriptions: a few short bullets on what changed, plus anything Aaron needs to know. No checklists and no "Generated with Claude Code" line.
 - External links open in a new tab.
+- Clean code: small functions that do one thing, names that say what something is or does, named constants instead of bare numbers, no duplication, no dead code.
 
 ## Workflow
 
@@ -30,6 +31,13 @@ When Aaron states a preference about code, design or workflow, add it to this fi
 - Keep it minimal. Add only what was asked for.
 - Never add projects, links, bio text or personal details that Aaron didn't provide. Ask instead.
 - Design reference: leerob.com, for its short serif bio and one illustration. Take the feel, don't copy it.
+
+## Code layout
+
+- `js/main.js` only wires things together. Each feature has its own folder in `js/` and its own file in `styles/`.
+- `js/run/`: the running game. `rules.js` is the simulation and knows nothing about the page, `game.js` runs it, and `scene.js` draws it using `landscape.js`, `obstacles.js` and `runner.js`.
+- `js/terminal/`: the hidden terminal, opened with `/`. New commands go in `commands.js`.
+- Features most visitors never open, like these two, load only when used.
 
 ## Secrets
 

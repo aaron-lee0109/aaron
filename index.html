@@ -6,7 +6,10 @@
   <title>Aaron Lee</title>
   <link rel="canonical" href="https://aaronlee.ai/">
   <link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="styles/page.css">
+  <link rel="stylesheet" href="styles/run.css">
+  <link rel="stylesheet" href="styles/terminal.css">
+  <script src="js/main.js" type="module"></script>
 </head>
 <body>
   <main>
@@ -17,6 +20,28 @@
       <li><a href="https://www.instagram.com/aaron_lee1/" target="_blank" rel="me noopener">Instagram</a></li>
     </ul>
   </main>
-  <img class="photo" src="images/hills.jpg" width="900" height="1200" alt="A narrow road winding through steep green hills under a pale sky">
+  <div class="photo">
+    <img src="images/hills.jpg" width="900" height="1200" alt="A narrow road winding through steep green hills under a pale sky">
+    <button id="runner" type="button" aria-label="Go for a run" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M11 14l4 2.5-1 5M11 14l-2.5 4H4M13 8l3.5 3L19 9.5M13 8L9 9l-2 3.5"/>
+        <path class="shirt" d="M13 8.5L11 14"/>
+        <circle cx="14.5" cy="3.5" r="2.5"/>
+      </svg>
+    </button>
+  </div>
+  <section id="terminal" aria-label="Terminal" hidden>
+    <button class="close-button" type="button" aria-label="Close terminal">×</button>
+    <div class="terminal-output" role="log"></div>
+    <form>
+      <label for="command">&gt;</label>
+      <input id="command" type="text" aria-label="Command" autocomplete="off" autocapitalize="off" spellcheck="false">
+    </form>
+  </section>
+  <dialog id="run" aria-label="A run in the hills">
+    <canvas tabindex="-1"></canvas>
+    <p role="status"></p>
+    <button class="close-button" type="button" aria-label="Stop running">×</button>
+  </dialog>
 </body>
 </html>

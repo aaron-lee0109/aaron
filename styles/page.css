@@ -1,6 +1,6 @@
 @font-face {
   font-family: Newsreader;
-  src: url(fonts/newsreader.woff2) format("woff2");
+  src: url(../fonts/newsreader.woff2) format("woff2");
   font-weight: 400 500;
   font-display: swap;
 }
@@ -29,21 +29,21 @@ body {
   font: 400 1.125rem/1.6 Newsreader, Georgia, serif;
 }
 
-main,
-.photo {
-  box-sizing: border-box;
-}
-
 main {
+  box-sizing: border-box;
   max-width: 44rem;
   padding: clamp(2.5rem, 7vw, 5rem) clamp(1.5rem, 7vw, 6rem);
 }
 
 .photo {
-  display: block;
-  width: calc(100% - 3rem);
-  height: auto;
+  position: relative;
   margin: 0 1.5rem 1.5rem;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: 10px;
 }
 
@@ -56,10 +56,14 @@ main {
   .photo {
     position: sticky;
     top: 1.5rem;
-    width: auto;
-    max-width: 44vw;
     height: calc(100svh - 3rem);
     margin: 1.5rem 1.5rem 1.5rem 0;
+  }
+
+  .photo img {
+    width: auto;
+    max-width: 44vw;
+    height: 100%;
     object-fit: cover;
   }
 }
@@ -103,7 +107,22 @@ a:hover {
   text-decoration-color: currentColor;
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
+}
+
+.close-button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 1.75rem/1 Newsreader, Georgia, serif;
+  cursor: pointer;
 }

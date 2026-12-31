@@ -1,0 +1,80 @@
+#runner {
+  position: absolute;
+  bottom: 9%;
+  left: calc(44% - 22px);
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  border: 0;
+  background: none;
+  color: #23261a;
+  cursor: pointer;
+}
+
+#runner:focus-visible {
+  outline-color: #fff;
+}
+
+#runner svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: jog 0.36s ease-in-out infinite alternate;
+}
+
+#runner circle {
+  fill: currentColor;
+  stroke: none;
+}
+
+#runner .shirt {
+  stroke: #d9694a;
+  stroke-width: 4.5;
+}
+
+@keyframes jog {
+  to { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #runner svg {
+    animation: none;
+  }
+}
+
+#run {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+#run canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: 0;
+  touch-action: none;
+}
+
+#run p {
+  position: absolute;
+  top: 18%;
+  right: 1.5rem;
+  left: 1.5rem;
+  margin: 0;
+  font-size: 1.25rem;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}

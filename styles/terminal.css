@@ -1,0 +1,46 @@
+#terminal {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  box-sizing: border-box;
+  padding: 1rem 1.5rem calc(1rem + env(safe-area-inset-bottom, 0px));
+  background: #15170d;
+  color: #d5dcae;
+  font: 1rem/1.6 ui-monospace, Menlo, Consolas, monospace;
+}
+
+#terminal[hidden] {
+  display: none;
+}
+
+#terminal p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+#terminal .typed {
+  color: #97a06a;
+}
+
+.terminal-output {
+  max-height: 32svh;
+  padding-right: 3rem;
+  overflow-y: auto;
+}
+
+#terminal form {
+  display: flex;
+  gap: 0.75ch;
+}
+
+#terminal input {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
