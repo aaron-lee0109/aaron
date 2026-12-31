@@ -86,7 +86,7 @@ p {
 
 a {
   display: inline-block;
-  padding-block: 0.4rem; /* easier to tap */
+  padding-block: 0.4rem;
   color: var(--quiet);
   text-decoration-color: var(--line);
   text-underline-offset: 0.25em;
@@ -107,8 +107,6 @@ a:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
-
-/* The creature. Its moods are set in js/poke.js. */
 .poke {
   display: flex;
   align-items: center;
