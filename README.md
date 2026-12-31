@@ -18,6 +18,6 @@ make check   # check the HTML, as GitHub does on every pull request
 2. `git switch -c feature/short-name`
 3. Edit, look at it on localhost, run `make check`, commit.
 4. `git push -u origin HEAD`, then open the pull request link it prints.
-5. Review your own changes, wait for **check** to pass, and merge.
+5. Merge once **check** passes.
 
 `CNAME` connects the site to aaronlee.ai. Don't delete it.

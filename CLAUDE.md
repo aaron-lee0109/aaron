@@ -9,9 +9,18 @@ Aaron's personal website. Plain HTML on GitHub Pages, no build step. `main` is t
 - `make secrets`: scan the whole git history for secrets
 - `make setup`: turn on the pre-commit hook (once per clone)
 
+## Conventions
+
+When Aaron states a preference about code, design or workflow, add it to this file in the same pull request.
+
+- No comments in code. Use clear names instead, and explain the why in the commit message.
+- Pull request descriptions: a few short bullets on what changed, plus anything Aaron needs to know. No checklists.
+- External links open in a new tab.
+
 ## Workflow
 
-- Never commit or push to `main`. Work on a `feature/`, `fix/` or `chore/` branch and open a pull request.
+- Never commit or push to `main`. Work on a `feature/`, `fix/` or `chore/` branch, push it and open the pull request without asking.
+- Stack pull requests that depend on each other with `gh stack`. Keep unrelated ones separate.
 - Aaron reviews and merges. Don't merge unless Aaron asks for that specific pull request.
 - Before pushing, run `make check` and look at the page at desktop and phone widths.
 - Don't delete or edit `CNAME`. It connects the site to aaronlee.ai.

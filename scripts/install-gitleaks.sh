@@ -1,5 +1,4 @@
 #!/bin/sh
-# Download a pinned gitleaks release into .tools/ and verify its checksum.
 set -eu
 VERSION=8.30.1
 case "$(uname -s)-$(uname -m)" in

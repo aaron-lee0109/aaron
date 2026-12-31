@@ -1,12 +1,10 @@
 #!/bin/sh
-# Runs before every commit. Turn it on once per clone with: make setup
 if ! [ -x .tools/gitleaks ]; then
   echo "Commit blocked: the secret scanner is missing. Run: make setup" >&2
   exit 1
 fi
 .tools/gitleaks git --pre-commit --staged --redact --no-banner || exit 1
 
-# Check exactly what is being committed, not unsaved or unstaged edits
 staged=$(mktemp -d) || exit 1
 trap 'rm -rf "$staged"' EXIT
 git checkout-index --all --prefix="$staged/" || exit 1

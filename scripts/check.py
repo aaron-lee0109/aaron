@@ -1,4 +1,3 @@
-"""Check every HTML page: basic structure, balanced tags, alt text and local links."""
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
@@ -21,7 +20,6 @@ class Page(HTMLParser):
         self.errors.append(f"line {self.getpos()[0]}: {message}")
 
     def handle_startendtag(self, tag, attrs):
-        # <path/> closes itself inside an SVG; elsewhere HTML ignores the slash
         self.handle_starttag(tag, attrs)
         if tag not in VOID and any(name == "svg" for name, _ in self.open):
             self.open.pop()
@@ -57,7 +55,6 @@ class Page(HTMLParser):
 
 
 def check(root):
-    # Compare names as strings: macOS ignores upper/lower case in filenames, GitHub Pages doesn't
     files = {"/" + p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()}
     pages = {f: Page((root / f[1:]).read_text(encoding="utf-8")) for f in sorted(files) if f.endswith(".html")}
     problems = [] if "/index.html" in pages else ["index.html is missing"]
@@ -69,12 +66,11 @@ def check(root):
         for line, link in page.links:
             url = urlsplit(link)
             if url.scheme or url.netloc:
-                continue  # external link
-            # urljoin follows browser rules, so ".." stops at the top of the site
+                continue
             target = "/" + unquote(urljoin(path, url.path)).lstrip("/")
             if target not in files:
                 target = target.rstrip("/") + "/index.html"
-            fragment = unquote(url.fragment.split(":~:")[0])  # drop any text-highlight part
+            fragment = unquote(url.fragment.split(":~:")[0])
             if target not in files:
                 errors.append(f"line {line}: {link} does not exist")
             elif fragment and fragment.lower() != "top" and target in pages \
