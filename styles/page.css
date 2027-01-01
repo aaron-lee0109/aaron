@@ -1,6 +1,6 @@
 @font-face {
   font-family: Newsreader;
-  src: url(fonts/newsreader.woff2) format("woff2");
+  src: url(../fonts/newsreader.woff2) format("woff2");
   font-weight: 400 500;
   font-display: swap;
 }
@@ -29,21 +29,21 @@ body {
   font: 400 1.125rem/1.6 Newsreader, Georgia, serif;
 }
 
-main,
-.photo {
-  box-sizing: border-box;
-}
-
 main {
+  box-sizing: border-box;
   max-width: 44rem;
   padding: clamp(2.5rem, 7vw, 5rem) clamp(1.5rem, 7vw, 6rem);
 }
 
 .photo {
-  display: block;
-  width: calc(100% - 3rem);
-  height: auto;
+  position: relative;
   margin: 0 1.5rem 1.5rem;
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
   border-radius: 10px;
 }
 
@@ -56,10 +56,14 @@ main {
   .photo {
     position: sticky;
     top: 1.5rem;
-    width: auto;
-    max-width: 44vw;
     height: calc(100svh - 3rem);
     margin: 1.5rem 1.5rem 1.5rem 0;
+  }
+
+  .photo img {
+    width: auto;
+    max-width: 44vw;
+    height: 100%;
     object-fit: cover;
   }
 }
@@ -103,92 +107,22 @@ a:hover {
   text-decoration-color: currentColor;
 }
 
-a:focus-visible {
+a:focus-visible,
+button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 3px;
 }
-.poke {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  margin-top: 3rem;
-  color: var(--quiet);
-}
 
-.poke[hidden] {
-  display: none;
-}
-
-.poke p {
-  margin: 0;
-  font-variant-numeric: tabular-nums;
-}
-
-#poke {
-  width: 7.5rem;
-  padding: 0;
-  overflow: hidden;
+.close-button {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.75rem;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
   border: 0;
-  border-bottom: 1px solid var(--line);
   background: none;
+  color: inherit;
+  font: 1.75rem/1 Newsreader, Georgia, serif;
   cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-
-#poke:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
-}
-
-#poke svg {
-  display: block;
-  width: 100%;
-}
-
-.creature {
-  transform-origin: 60px 98px;
-  transition: transform 0.35s ease-in;
-}
-
-.body {
-  fill: #8c9a35;
-}
-
-.face {
-  display: none;
-  fill: #20240c;
-}
-
-.face path {
-  fill: none;
-  stroke: #20240c;
-  stroke-width: 3;
-  stroke-linecap: round;
-}
-
-.face .mouth {
-  fill: #20240c;
-  stroke-linejoin: round;
-}
-
-[data-mood="open"] .open,
-[data-mood="happy"] .happy,
-[data-mood="grumpy"] .grumpy {
-  display: inline;
-}
-
-.hiding .creature {
-  transform: translateY(100px);
-}
-
-.peeking .creature {
-  transform: translateY(42px);
-  transition-timing-function: ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .creature {
-    transition: none;
-  }
 }
